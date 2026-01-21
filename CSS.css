@@ -1,0 +1,113 @@
+:root {
+    --primary: #A5C882; /* Variable CSS: color principal (fondo de tareas pendientes) */
+    --secondary: #D33F49; /* Variable CSS: color secundario (botón ordenar) */
+    --light: #fff; /* Variable CSS: color claro (texto/fondos) */
+    --dark: #000; /* Variable CSS: color oscuro (texto) */
+    --diabled: #e7e7e7; /* Variable CSS: color para elementos deshabilitados o fondo gris */
+}
+
+body {
+    font-family: 'Lato', sans-serif; /* Fuente principal del documento */
+    margin: 0; /* Elimina margen por defecto del body */
+    height: 100vh; /* Altura mínima igual a la altura de la ventana (viewport) */
+    background-color: var(--diabled); /* Color de fondo usando la variable --diabled */
+}
+
+*:first-letter {
+    text-transform: capitalize; /* Capitaliza la primera letra de los elementos (útil para tareas) */
+}
+
+.roundBorder {
+    border-radius: 5px; /* Clase genérica para bordes redondeados */
+}
+
+.list {
+    margin: 25px auto; /* Margen vertical y centrado horizontal automático */
+    padding: 25px; /* Espaciado interior del contenedor */
+    background-color: var(--light); /* Fondo blanco para la tarjeta de lista */
+    width: 100%; /* Ancho 100% hasta el max-width */
+    max-width: 350px; /* Ancho máximo fijo para limitar la tarjeta en pantallas grandes */
+}
+
+.date {
+    display: flex; /* Usa flexbox para alinear los elementos de la fecha */
+    align-items: center; /* Centra verticalmente */
+    justify-content: space-between; /* Espacio entre elementos (número y texto) */
+}
+
+.dateRight {
+    display: flex; /* Flex container para el bloque derecho de la fecha */
+    align-items: center; /* Centra verticalmente los elementos dentro de dateRight */
+}
+
+#dateNumber {
+    font-size: 50px; /* Tamaño grande para el número del día */
+}
+
+#dateText {
+    letter-spacing: 3px; /* Separación entre letras para estilo */
+    text-transform: uppercase; /* Texto en mayúsculas para el texto de día */
+}
+
+#dateMonth,
+#dateNumber,
+#dateText  {
+    font-weight: bold; /* Hace estos elementos en negrita */
+}
+
+#dateMonth,
+#dateYear {
+    margin-left: 7px; /* Pequeño margen a la izquierda para separar mes y año del número */
+    font-size: 20px; /* Tamaño medio para mes y año */
+}
+
+form {
+    margin: 20px 0; /* Margen vertical para el formulario */
+    display: grid; /* Usa grid para la disposición de inputs y botones */
+    grid-auto-flow: column; /* Flujo de columnas */
+    grid-template-columns: auto 35px auto; /* Tres columnas: campo, botón añadir y botón ordenar */
+    grid-column-gap: 15px; /* Espacio entre columnas */
+}
+
+input {
+    border: none; /* Elimina borde por defecto del input */
+    padding-left: 10px; /* Espacio interno a la izquierda para el texto */
+    background-color: var(--diabled); /* Fondo gris claro para el input */
+}
+
+input:focus {
+    outline: none; /* Elimina el outline azul por defecto al enfocar */
+}
+
+.addTaskButton,
+.orderButton {
+    border: none; /* Elimina borde por defecto de los botones */
+    font-weight: bold; /* Texto en negrita dentro de los botones */
+    cursor: pointer; /* Cursor tipo puntero para indicar clicable */
+}
+
+.addTaskButton {
+    height: 35px; /* Altura fija para botón de añadir */
+    border-radius: 50%; /* Hace el botón circular */
+    font-size: 18px; /* Tamaño de fuente del símbolo + */
+    background-color: var(--diabled); /* Fondo gris claro para el botón añadir */
+}
+
+.orderButton {
+    background-color: var(--secondary); /* Fondo rojo intenso para ordenar */
+    color: var(--light); /* Texto en color claro dentro del botón ordenar */
+}
+
+.task {
+    background-color: var(--primary); /* Fondo de cada tarea pendiente */
+    padding: 15px; /* Espacio interno de cada tarea */
+    margin-top: 15px; /* Separación entre tareas */
+    color: var(--light); /* Texto claro sobre fondo primario */
+    cursor: pointer; /* Cursor puntero para indicar que se puede clicar para marcar hecha */
+}
+
+.done {
+    background-color: var(--diabled); /* Fondo gris para tareas marcadas como hechas */
+    text-decoration: line-through; /* Línea que atraviesa el texto para indicar completada */
+    color: var(--dark); /* Texto oscuro en tarea completada */
+}

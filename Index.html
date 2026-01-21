@@ -1,0 +1,32 @@
+<!DOCTYPE html> <!-- Declara el tipo de documento HTML5 -->
+<html lang="en"> <!-- Elemento raíz; atributo lang indica el idioma del documento (en = inglés) -->
+<head>
+    <meta charset="UTF-8"> <!-- Define la codificación de caracteres como UTF-8 -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- Fuerza a IE a usar el motor de render más moderno disponible -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Hace la página responsiva en móviles -->
+    <title>Lista de tareas</title> <!-- Título mostrado en la pestaña del navegador -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;400;900&display=swap" rel="stylesheet"> <!-- Importa la fuente Lato desde Google Fonts -->
+    <link rel="stylesheet" href="CSS.css"> <!-- Enlaza la hoja de estilos local CSS.css -->
+    <script src="JavaScript.js" type="text/javascript" defer></script> <!-- Enlaza el archivo JavaScript y lo ejecuta de forma diferida después de parsear HTML -->
+</head>
+<body>
+    <div class="list roundBorder"> <!-- Contenedor principal de la lista, con clases para estilo -->
+        <div class="date"> <!-- Sección que mostrará la fecha -->
+            <div class="dateRight"> <!-- Subcontenedor para número y mes/año alineados a la derecha -->
+                <div id="dateNumber"></div> <!-- Elemento donde JavaScript insertará el número del día -->
+                <div>
+                    <div id="dateMonth"></div> <!-- Elemento donde JavaScript insertará el mes (abreviado) -->
+                    <div id="dateYear"></div> <!-- Elemento donde JavaScript insertará el año -->
+                </div>
+            </div>
+            <div id="dateText"></div> <!-- Elemento donde JavaScript insertará el texto del día (por ejemplo: lunes) -->
+        </div>
+        <form onsubmit="addNewTask(event)" > <!-- Formulario para añadir tareas; onsubmit evita recarga y llama a addNewTask -->
+            <input type="text" name="taskText" autocomplete="off" placeholder="Nueva tarea" class="roundBorder"> <!-- Campo de texto para la nueva tarea -->
+            <button type="submit" class="addTaskButton">+</button> <!-- Botón para enviar el formulario y añadir la tarea -->
+            <button type="button" class="orderButton roundBorder" onclick="renderOrderedTasks()">Ordenar</button> <!-- Botón que llama a renderOrderedTasks para reordenar tareas -->
+        </form>
+        <div id="tasksContainer"></div> <!-- Contenedor donde se añadirán dinámicamente los elementos de tarea -->
+    </div>
+</body>
+</html>
